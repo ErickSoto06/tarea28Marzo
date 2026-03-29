@@ -1,22 +1,33 @@
 #include <iostream>
 using namespace std;
 int main(){
-    int total = 0, *p_notas;
-    p_notas = new int[total];
-    char res;
-
-    do{
-        cout <<"ingrese nota: " << total << ": ";
-        cin >> p_notas[total];
-        total++;
-        cout <<"desea ingresar otro valor? (s/n): ";
-        cin >> res;
-    }while (res == 's' || res == 'S'); 
-    cout <<"---mostrar notas--- " << endl;
-    for (int i = 0; i < total; i++){
-        cout << "nota (" << i << "): " << *p_notas << endl;
-        p_notas++;
+    int fil = 0, col = 0, **pm_notas;
+    cout << "Ingrese la cacntidad de estudiantes: ";
+    cin >> fil;
+    cout << "Ingrese la cantidad de notas por estudiante: ";
+    cin >> col;
+    pm_notas = new int*[fil];
+    for (int i = 0; i < fil; i++) {
+        pm_notas[i] = new int[col];
     }
-    delete[] p_notas;
+    for (int i = 0; i < fil; i++) {
+        cout << "Estudiante " << i << endl;
+        for (int ii = 0; ii < col; ii++) {
+            cout <<", Nota " << ii << ": ";
+            cin >> *(*(pm_notas + i) + ii);
+        }
+        cout << "____________________________" << endl;
+    }
+    cout << "mostrar notas: " << endl;
+    for (int i = 0; i < fil; i++) {
+        for (int ii = 0; ii < col; ii++) {
+            cout << *(*(pm_notas + i) + ii) << " ";
+        }
+    }
+        for (int i = 0; i < fil; i++) {
+        delete[] pm_notas[i];
+    }
+    delete[] pm_notas;
+
     system("pause");
 }
