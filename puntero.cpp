@@ -1,19 +1,19 @@
 #include <iostream>
 using namespace std;
 int main(){
-    int edad = 25, *p_edad;
-    p_edad = &edad;
-    cout << "edad : " << edad << endl;
-        cout << "puntero edad : " << *p_edad << endl;
-        cout  << "---CAMBIO DE VALOR---" << endl;
-        *p_edad = 30;
-    cout << "edad : " << edad << endl;
-        cout << "puntero edad : " << *p_edad << endl;
-                cout  << "---CAMBIO DE VALOR 2---" << endl;
-                int edad2 = 100;
-        p_edad = &edad2;
-            cout << "edad : " << edad << endl;
-        cout << "puntero edad : " << *p_edad << endl;
-                cout << "variable edad2 : " << edad2 << endl;
+    int total = 0;
+    int notas[total];
+    char res;
+    do{
+        cout <<"ingrese nota: " << total << ": ";
+        cin >> notas[total];
+        total++;
+        cout <<"desea ingresar otro valor? (s/n): ";
+        cin >> res;
+    }while (res == 's' || res == 'S'); 
+    cout <<"---mostrar notas--- " << endl;
+    for (int i = 0; i < total; i++){
+        cout << "nota (" << i << "): " << notas[i] << endl;
+    }
     system("pause");
 }
